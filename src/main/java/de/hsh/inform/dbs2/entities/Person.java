@@ -1,27 +1,51 @@
 package de.hsh.inform.dbs2.entities;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 
-@Entity()
-@Table(name = "UE08_MOVIE")
+@Entity
+@Table(name = "person")
 public class Person {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
-    private Integer personId;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private int personID;
 
+    @Column(nullable = false)
     private String name;
 
-    private Person(int personId, String name) {
-        this.personId = personId;
+    @OneToMany(mappedBy = "person", cascade = CascadeType.ALL)
+    private List<MovieCharacter> characters = new ArrayList<>();
+
+    public Person() {
+    }
+
+    public Person(String name) {
         this.name = name;
     }
 
-    public Person() {
-
+    public int getPersonID() {
+        return personID;
     }
 
-    public String getName() { return name; }
+    public void setPersonID(int personID) {
+        this.personID = personID;
+    }
 
-    public Integer getPersonId() { return personId; }
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public List<MovieCharacter> getCharacters() {
+        return characters;
+    }
+
+    public void setCharacters(List<MovieCharacter> characters) {
+        this.characters = characters;
+    }
 }

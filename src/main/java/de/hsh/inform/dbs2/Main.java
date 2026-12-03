@@ -38,7 +38,7 @@ public class Main {
                 trx.begin();
                 List<Movie> results = em.createQuery("SELECT m FROM Movie m WHERE m.year = :year", Movie.class).setParameter("year", 1977).getResultList();
                 for (Movie movie : results) {
-                    System.out.println(movie.getId() + ":" + movie.getTitle());
+                    System.out.println(movie.getMovieID() + ":" + movie.getTitle());
                 }
                 trx.commit();
             } catch (Exception ex) {
